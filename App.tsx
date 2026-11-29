@@ -33,6 +33,12 @@ const MeetTheTeamPage = React.lazy(() =>
 const SupportPage = React.lazy(() =>
   import('./components/pages/SupportPage').then(m => ({ default: m.SupportPage }))
 );
+const PrivacyPage = React.lazy(() =>
+  import('./components/pages/LegalPages').then(m => ({ default: m.PrivacyPage }))
+);
+const TermsPage = React.lazy(() =>
+  import('./components/pages/LegalPages').then(m => ({ default: m.TermsPage }))
+);
 import { ConfirmModal } from './components/popups';
 import { BackgroundsProvider } from './contexts/BackgroundsContext';
 import { ExamplesProvider } from './contexts/ExamplesContext';
@@ -53,6 +59,8 @@ const ROUTES = {
   COMMUNITY: '/community',
   MEET_THE_TEAM: '/meet-the-team',
   SUPPORT: '/support',
+  PRIVACY: '/privacy',
+  TERMS: '/terms',
 } as const;
 
 // Step labels for header display
@@ -334,7 +342,7 @@ const App: React.FC = () => {
   // Determine current step index for header highlighting
   const currentStepIndex = STEP_INFO.findIndex(s => s.path === location.pathname);
   const isLandingPage = location.pathname === ROUTES.HOME;
-  const isStaticPage = [ROUTES.ABOUT, ROUTES.BLOG, ROUTES.COMMUNITY, ROUTES.MEET_THE_TEAM, ROUTES.SUPPORT].includes(location.pathname as typeof ROUTES.ABOUT);
+  const isStaticPage = [ROUTES.ABOUT, ROUTES.BLOG, ROUTES.COMMUNITY, ROUTES.MEET_THE_TEAM, ROUTES.SUPPORT, ROUTES.PRIVACY, ROUTES.TERMS].includes(location.pathname as typeof ROUTES.ABOUT);
 
   // Landing page renders full-screen without header
   if (isLandingPage) {
@@ -358,6 +366,8 @@ const App: React.FC = () => {
             <Route path={ROUTES.COMMUNITY} element={<CommunityPage />} />
             <Route path={ROUTES.MEET_THE_TEAM} element={<MeetTheTeamPage />} />
             <Route path={ROUTES.SUPPORT} element={<SupportPage />} />
+            <Route path={ROUTES.PRIVACY} element={<PrivacyPage />} />
+            <Route path={ROUTES.TERMS} element={<TermsPage />} />
           </Routes>
         </React.Suspense>
       </BackgroundsProvider>

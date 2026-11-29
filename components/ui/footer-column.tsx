@@ -161,7 +161,10 @@ export default function Footer4Col() {
         <div className="mt-12 border-t pt-6">
           <div className="text-center sm:flex sm:justify-between sm:text-left">
             <p className="text-xs sm:text-sm">
-              <span className="block sm:inline">All rights reserved.</span>
+              <Link to="/privacy" className="text-secondary-foreground/70 hover:underline underline-offset-4">Privacy Policy</Link>
+              <span className="text-secondary-foreground/40 mx-2" aria-hidden="true">·</span>
+              <Link to="/terms" className="text-secondary-foreground/70 hover:underline underline-offset-4">Terms of Service</Link>
+              <span className="block sm:ml-3 sm:inline">All rights reserved.</span>
             </p>
 
             <p className="text-secondary-foreground/70 mt-4 text-xs sm:text-sm transition sm:order-first sm:mt-0">
