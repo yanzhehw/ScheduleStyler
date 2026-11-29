@@ -6,7 +6,7 @@ import { ArrowLeft } from 'lucide-react';
 // Public, crawlable Privacy Policy and Terms of Service (also linked from the
 // landing-page footer, as Google's OAuth brand verification requires).
 const LAST_UPDATED = 'November 29, 2026';
-const CONTACT_EMAIL = 'support@schedulestyler.com';
+const CONTACT_EMAIL = 'peteboi0125@gmail.com';
 const SITE = 'https://schedulestyler.com';
 
 function LegalLayout({ title, description, path, children }: { title: string; description: string; path: string; children: React.ReactNode }) {
